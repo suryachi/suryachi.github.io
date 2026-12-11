@@ -21,7 +21,7 @@
   --font-body:    'Source Serif 4', Georgia, serif;
 
   --sidebar-w:    220px;
-  --section-pad:  clamp(60px, 8vw, 100px);
+  --section-pad:  clamp(32px, 4vw, 56px);
 }
 
 *, *::before, *::after {
@@ -70,8 +70,20 @@ body {
 }
 
 a {
-  color: inherit;
+  color: var(--amber);
   text-decoration: none;
+}
+
+/* underline links that sit inside paragraphs and lists */
+.main-content p a,
+.main-content li a {
+  border-bottom: 1px solid var(--amber-light);
+  transition: border-color 0.2s;
+}
+
+.main-content p a:hover,
+.main-content li a:hover {
+  border-color: var(--amber);
 }
 
 /* ============================================================
