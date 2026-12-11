@@ -22,6 +22,7 @@
 
   --sidebar-w:    220px;
   --section-pad:  clamp(32px, 4vw, 56px);
+  --text-w: 760px;
 }
 
 *, *::before, *::after {
@@ -323,7 +324,7 @@ a {
   color: var(--ink-muted);
   line-height: 1.8;
   margin-bottom: 16px;
-  max-width: 580px;
+  max-width: var(--text-w);
   opacity: 0;
   animation: fadeUp 0.8s ease 0.5s forwards;
 }
@@ -337,7 +338,7 @@ a {
   font-size: 0.92rem;
   color: var(--ink-muted);
   line-height: 1.8;
-  max-width: 580px;
+  max-width: var(--text-w);
   margin-bottom: 16px;
   list-style-position: inside; /* keeps bullets flush with the left margin instead of indented */
   padding-left: 0;
@@ -471,7 +472,7 @@ a {
 .section-intro {
   font-size: 1.05rem;
   color: var(--ink-muted);
-  max-width: 580px;
+  max-width: var(--text-w);
   margin-bottom: 48px;
   line-height: 1.8;
 }
@@ -522,7 +523,7 @@ a {
   font-size: 0.96rem;
   color: var(--ink-muted);
   line-height: 1.8;
-  max-width: 620px;
+  max-width: var(--text-w);
   padding-left: calc(0.7rem + 20px + 20px);
 }
 
@@ -748,39 +749,40 @@ a {
    ============================================================ */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 64px;
+  grid-template-columns: 1fr;      /* single column, like other sections */
+  gap: 40px;
   align-items: start;
 }
 
 .contact-text > p {
-  font-size: 1.05rem;
+  font-size: 0.92rem;              /* matches .about-bio */
   color: var(--ink-muted);
-  max-width: 480px;
-  margin-bottom: 36px;
   line-height: 1.8;
+  max-width: var(--text-w);                /* same width as rest of page */
+  margin-bottom: 28px;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
+  max-width: var(--text-w);
 }
 
 .contact-row {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 68px 1fr; /* same as .cv-entry */
   gap: 16px;
-  align-items: start;
+  align-items: baseline;
   font-size: 0.92rem;
 }
 
 .contact-label {
-  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;              /* same as .affil-label */
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--amber);
-  padding-top: 4px;
 }
 
 .contact-value {
@@ -789,14 +791,13 @@ a {
 }
 
 a.contact-value {
-  color: var(--ink);
-  border-bottom: 1px solid var(--rule);
-  transition: border-color 0.2s, color 0.2s;
+  color: var(--amber);             /* same link style as the rest */
+  border-bottom: 1px solid var(--amber-light);
+  transition: border-color 0.2s;
 }
 
 a.contact-value:hover {
-  color: var(--amber);
-  border-color: var(--amber-light);
+  border-color: var(--amber);
 }
 
 /* Terminal Block */
@@ -940,3 +941,5 @@ a.contact-value:hover {
     padding-left: 0;
   }
 }
+
+.terminal-block { display: none; }
